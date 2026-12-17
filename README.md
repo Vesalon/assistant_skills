@@ -12,10 +12,12 @@ directly, and the rest can be pointed at them (see below).
 | [papis](skills/papis/SKILL.md) | Drive a local [papis](https://github.com/papis/papis) bibliography: search, add by DOI/arXiv/ISBN, export and audit BibTeX, while avoiding papis's silent non-TTY failure modes | papis (written against 0.15) with at least one library configured |
 | [pdf-convert](skills/pdf-convert/SKILL.md) | Convert PDFs (and Word, PowerPoint, images) to markdown, LaTeX, HTML or JSON with figures through the [Datalab](https://www.datalab.to) marker API, at a chosen level of detail, with a bundled CLI (`pdfc.py`) that guards spend: page limit, 30-day budget, cache, no double-billed retries | Python ≥ 3.10; a Datalab API key; [uv](https://docs.astral.sh/uv/) recommended; pandoc for LaTeX |
 | [figure-craft](skills/figure-craft/SKILL.md) | Design and critique research plots and schematics, from quick feedback to whole figure sets; align figures with text, compare visual alternatives, and retain decisions across sessions | none for guidance; production tools depend on the project |
+| [dataflow-atlas](skills/dataflow-atlas/SKILL.md) | Create and refresh SVG-first quantitative dataflow DAGs (light + dark) paired with standalone, code-linked Markdown reference docs for split-pane navigation, with collision, parity, and git-drift checks | Python ≥ 3.10; matplotlib (or [uv](https://docs.astral.sh/uv/)) |
 
 openalex finds papers; papis keeps the ones you want and produces the `.bib`; pdf-convert
 turns their PDFs into text an agent can read; figure-craft helps communicate research
-through figures. Each skill also works independently.
+through figures; dataflow-atlas maps quantitative pipelines into zoomable SVGs paired with
+code-linked companion docs. Each skill also works independently.
 
 ## Install
 
@@ -75,6 +77,11 @@ on demand.
   ```
 
   [pandoc](https://pandoc.org/installing.html) is needed only for LaTeX output.
+
+- **dataflow-atlas:** `python3` ≥ 3.10 and `matplotlib` (used by `scripts/dag_kit.py` to
+  render light and dark SVGs with path-embedded mathtext; `scripts/verify_dag_doc.py` uses
+  the standard library only). If `matplotlib` is not in the active `python3` environment,
+  `uv run --with matplotlib` supplies it on demand.
 
 ## Updating
 

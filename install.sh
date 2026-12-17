@@ -61,7 +61,7 @@ check() {
   if command -v python3 >/dev/null && python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then
     ok "python3 $(python3 -c 'import platform; print(platform.python_version())')"
   else
-    miss "python3 >= 3.10 (needed by openalex)"
+    miss "python3 >= 3.10 (needed by openalex, pdf-convert, dataflow-atlas)"
   fi
   for s in "${skills[@]}"; do
     case "$s" in
@@ -96,6 +96,14 @@ check() {
           else warn "papis has no libraries configured (see ~/.config/papis/config)"; fi
         else
           miss "papis (install: uv tool install papis, or pipx install papis)"
+        fi ;;
+      dataflow-atlas)
+        if command -v python3 >/dev/null && MPLCONFIGDIR=/tmp/mpl python3 -c 'import matplotlib' 2>/dev/null; then
+          ok "matplotlib (dataflow-atlas: SVG DAG rendering)"
+        elif command -v uv >/dev/null; then
+          warn "matplotlib not in default python3; uv is available (\`uv run --with matplotlib\`)"
+        else
+          miss "matplotlib (needed by dataflow-atlas: pip install matplotlib, or install uv)"
         fi ;;
     esac
   done
